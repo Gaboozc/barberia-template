@@ -1,0 +1,5 @@
+template-barberia/node_modules/
+template-barberia/dist/
+template-barberia/.DS_Store
+template-barberia/.env
+template-barberia/.env.*
