@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Variables CSS globales del tema barbería
+   ============================================================ */
+:root {
+  --color-primary: #c9a84c;       /* CAMBIAR: color dorado principal */
+  --color-primary-dark: #a8873a;
+  --color-bg: #0d0d0d;            /* CAMBIAR: fondo base oscuro */
+  --color-bg-card: #1a1a1a;
+  --color-bg-section: #111111;
+  --color-text: #f5f0e8;          /* CAMBIAR: texto principal crema */
+  --color-text-muted: #7a7265;
+  --color-accent: #8b1a1a;        /* CAMBIAR: acento rojo borgoña */
+  --color-border: rgba(201,168,76,0.15);
+}
+
+/* Base: fuente de cuerpo y fondo global */
+body {
+  font-family: 'Barlow', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: hidden;
+}
+
+/* Scrollbar personalizada — tono oscuro con acento dorado */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 3px;
+}
+
+/* Selección de texto con color de marca */
+::selection {
+  background: rgba(201, 168, 76, 0.3);
+  color: #f5f0e8;
+}
+
+/* ============================================================
+   Utilidades personalizadas
+   ============================================================ */
+
+/* Patrón de textura sutil para fondos de sección */
+.pattern-bg {
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(201,168,76,0.03) 10px,
+      rgba(201,168,76,0.03) 11px
+    );
+}
+
+/* Línea decorativa dorada — separador de secciones */
+.gold-divider {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+  margin: 0 auto;
+}
+
+/* Clase para tipografía display con fuente serif */
+.font-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Gradiente de texto dorado */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #e8d5a3, #c9a84c, #a8873a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Efecto glass card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+}
+
+/* Animación de línea de carga inicial */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Transición suave de página */
+.page-enter {
+  animation: fadeInPage 0.4s ease forwards;
+}
+
+@keyframes fadeInPage {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
